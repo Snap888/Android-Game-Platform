@@ -85,6 +85,7 @@ jobs:
           -DAGP_BUILD_TESTS=OFF
           -DAGP_ENABLE_VULKAN=ON
           -DAGP_ENABLE_OBOE=ON
+          -DCMAKE_POLICY_VERSION_MINIMUM=3.5
       - name: Build optional Oboe adapter
         run: cmake --build build-android-oboe --parallel 2
       - name: Package native libraries
