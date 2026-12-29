@@ -59,7 +59,11 @@ jobs:
           echo "${SDK_ROOT}/cmdline-tools/latest/bin" >> "${GITHUB_PATH}"
           echo "${SDK_ROOT}/platform-tools" >> "${GITHUB_PATH}"
 
+          # sdkmanager exits after accepting the licenses; "yes" then receives SIGPIPE.
+          # Disable pipefail for this pipeline so the sdkmanager exit code is authoritative.
+          set +o pipefail
           yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses >/dev/null
+          set -o pipefail
           "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --install \
             "ndk;28.2.13676358" "cmake;3.31.6" "platforms;android-35"
       - name: Configure ARM64
