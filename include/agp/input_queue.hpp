@@ -4,7 +4,7 @@
 #include <atomic>
 #include <cstddef>
 namespace agp {
-// Bounded allocation-free multi-producer/single-consumer queue. Overflow drops newest.
+// Bounded allocation-free multi-producer/multi-consumer queue. Overflow drops newest.
 class InputQueue final {
 public:
  static constexpr std::size_t capacity=1024;
