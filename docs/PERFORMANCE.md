@@ -20,7 +20,7 @@ Timestamp input at event receipt and consumption. Track queue depth and dropped 
 
 ## Audio
 
-Start with Oboe low-latency performance mode, game usage and data callbacks. Shared mode is the compatibility default; test exclusive mode per device before enabling it. Do not hard-code a tiny buffer. Query burst size and tune capacity on a control thread while monitoring xrun count.
+Start with Oboe low-latency performance mode, game usage and data callbacks. AGP requests exclusive mode first for low latency and automatically retries shared mode if exclusive cannot be opened. Measure both modes on each device and route. Do not hard-code a tiny buffer. Query burst size and tune capacity on a control thread while monitoring xrun count.
 
 ## Device matrix
 
