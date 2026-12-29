@@ -4,7 +4,7 @@ The translate_android_input function converts NDK AInputEvent records into norma
 
 - Touch pointer IDs and device IDs are preserved.
 - Key down/up and gamepad button events retain Android key codes.
-- Mouse motion, wheel scrolling and button events are represented separately.
+- Mouse motion, wheel scrolling and button events are represented separately. Legacy mouse DOWN/UP actions are normalized to the primary mouse button; ACTION_BUTTON_PRESS/RELEASE preserve the Android action-button code.
 - Android touch cancellation is expanded into one TouchCancel record per active pointer.
 - Joystick X/Y/Z/RZ, hat and trigger axes are emitted as GamepadAxis records; the Android axis constant is stored in code.
 - Event timestamps use Android event-time nanoseconds.
