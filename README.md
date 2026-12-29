@@ -4,7 +4,7 @@ Reusable C++ platform layer for Android game ports. The initial implementation t
 
 ## Status
 
-Foundation release: lifecycle/window handling, bounded input queue, monotonic clock, frame timing, Android Vulkan surface helper, optional Oboe output adapter, and CI build checks. This is not yet a drop-in SDL replacement; each game must adapt its platform calls.
+Foundation release: lifecycle/window handling, NDK touch/mouse/keyboard/gamepad input translation, bounded input queue, monotonic clock, frame timing, Android Vulkan surface helper, optional Oboe output adapter, and CI build checks. This is not yet a drop-in SDL replacement; each game must adapt its platform calls.
 
 ## Build host tests
 
@@ -18,7 +18,7 @@ Foundation release: lifecycle/window handling, bounded input queue, monotonic cl
     cmake --build build-android --parallel
     cmake --install build-android --prefix "$PWD/agp-install"
 
-For another CMake project, use find_package(AGP CONFIG REQUIRED) and link AGP::Core; Android builds with Vulkan available also export AGP::Vulkan. Optional Oboe: add -DAGP_ENABLE_OBOE=ON (requires network at configure time). See docs/ARCHITECTURE.md, docs/INTEGRATION.md, docs/GAMEACTIVITY.md and docs/PERFORMANCE.md.
+For another CMake project, use find_package(AGP CONFIG REQUIRED) and link AGP::Core; Android builds with Vulkan available also export AGP::Vulkan. Optional Oboe: add -DAGP_ENABLE_OBOE=ON (requires network at configure time). See docs/ARCHITECTURE.md, docs/INTEGRATION.md, docs/GAMEACTIVITY.md, docs/INPUT.md and docs/PERFORMANCE.md.
 
 ## Design rules
 
