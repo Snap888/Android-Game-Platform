@@ -1,5 +1,6 @@
 #include "agp/frame_stats.hpp"
 #include "agp/input_queue.hpp"
+#include "agp/platform.hpp"
 #include <cassert>
 int main() {
   agp::InputQueue q;
