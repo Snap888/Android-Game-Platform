@@ -16,8 +16,9 @@ Foundation release: lifecycle/window handling, bounded input queue, monotonic cl
 
     cmake -S . -B build-android -DCMAKE_TOOLCHAIN_FILE=$ANDROID_NDK/build/cmake/android.toolchain.cmake -DANDROID_ABI=arm64-v8a -DANDROID_PLATFORM=android-24 -DAGP_BUILD_TESTS=OFF
     cmake --build build-android --parallel
+cmake --install build-android --prefix "$PWD/agp-install"
 
-Optional Oboe: add -DAGP_ENABLE_OBOE=ON (requires network at configure time). See docs/ARCHITECTURE.md, docs/INTEGRATION.md, docs/GAMEACTIVITY.md and docs/PERFORMANCE.md.
+For another CMake project, use find_package(AGP CONFIG REQUIRED) and link AGP::Core; Android builds with Vulkan available also export AGP::Vulkan. Optional Oboe: add -DAGP_ENABLE_OBOE=ON (requires network at configure time). See docs/ARCHITECTURE.md, docs/INTEGRATION.md, docs/GAMEACTIVITY.md and docs/PERFORMANCE.md.
 
 ## Design rules
 
