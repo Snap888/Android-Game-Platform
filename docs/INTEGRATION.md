@@ -6,7 +6,7 @@ Use AndroidX GameActivity for new games. Existing ports may keep their Java Acti
 
 ## Native window and lifecycle
 
-When the host receives a valid ANativeWindow, call Platform::set_window(window). On surface destruction call Platform::clear_window(). Forward resume, pause and destroy using set_lifecycle. Do not cache an unretained ANativeWindow pointer outside the host callback.
+When the host receives a valid ANativeWindow, call Platform::set_window(window). On surface destruction call Platform::clear_window(). Forward resume, pause and destroy using set_lifecycle. Use acquire_window() when a worker needs a stable reference, and release that reference with ANativeWindow_release() after use. Do not cache the borrowed pointer returned by window() across surface callbacks.
 
 ## Input
 
