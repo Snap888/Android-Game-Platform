@@ -29,4 +29,4 @@ Optional Oboe: add -DAGP_ENABLE_OBOE=ON (requires network at configure time). Se
 
 ## License
 
-Apache-2.0. See LICENSE.
+License selection is pending; see LICENSE. The repository is public, but no redistribution license has been granted yet.
