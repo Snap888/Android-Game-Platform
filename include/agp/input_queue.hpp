@@ -8,6 +8,9 @@ namespace agp {
 class InputQueue final {
 public:
  static constexpr std::size_t capacity=1024;
+ InputQueue() noexcept;
+ InputQueue(const InputQueue&)=delete;
+ InputQueue& operator=(const InputQueue&)=delete;
  [[nodiscard]] bool push(const InputEvent& event) noexcept; [[nodiscard]] bool pop(InputEvent& event) noexcept;
  [[nodiscard]] std::uint64_t dropped_count() const noexcept;
 private:
