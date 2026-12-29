@@ -13,7 +13,6 @@ class Platform final {
 public:
  Platform()=default; ~Platform(); Platform(const Platform&)=delete; Platform& operator=(const Platform&)=delete;
  void set_window(ANativeWindow* window) noexcept; void clear_window() noexcept;
- [[nodiscard]] ANativeWindow* window() const noexcept; // Borrowed pointer; serialize use with surface callbacks.
  ANativeWindow* acquire_window() const noexcept; // Android caller must ANativeWindow_release().
  void set_lifecycle(LifecycleState state) noexcept; [[nodiscard]] LifecycleState lifecycle() const noexcept;
  [[nodiscard]] bool is_renderable() const noexcept; [[nodiscard]] static std::int64_t monotonic_time_ns() noexcept;
