@@ -12,7 +12,6 @@ void Platform::set_window(ANativeWindow* w) noexcept { std::lock_guard lock(mute
 #endif
  window_=w; lifecycle_.store(w?LifecycleState::WindowReady:LifecycleState::WindowLost,std::memory_order_release); }
 void Platform::clear_window() noexcept { set_window(nullptr); }
-ANativeWindow* Platform::window() const noexcept { std::lock_guard lock(mutex_); return window_; }
 ANativeWindow* Platform::acquire_window() const noexcept { std::lock_guard lock(mutex_);
 #if defined(__ANDROID__)
  if(window_) ANativeWindow_acquire(window_);
