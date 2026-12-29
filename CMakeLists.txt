@@ -13,7 +13,7 @@ set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
-add_library(agp_core src/core/platform.cpp src/core/input_queue.cpp src/core/frame_stats.cpp)
+add_library(agp_core src/core/platform.cpp src/core/input_queue.cpp src/core/frame_stats.cpp src/core/android_input.cpp)
 add_library(AGP::Core ALIAS agp_core)
 set_target_properties(agp_core PROPERTIES
   POSITION_INDEPENDENT_CODE ON
