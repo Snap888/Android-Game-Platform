@@ -18,6 +18,10 @@ Enable Prefab in the Android module:
         }
     }
 
+Set the Prefab tooling version in gradle.properties:
+
+    android.prefabVersion=2.0.0
+
 ## Native CMake integration
 
 Import the GameActivity prefab package and link its static glue library to the app's native target:
