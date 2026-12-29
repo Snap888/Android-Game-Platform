@@ -44,7 +44,18 @@ std::size_t translate_android_input(const AInputEvent* input,InputEvent* out,std
       time,device,0,static_cast<std::int32_t>(AMotionEvent_getActionButton(input)));
     return count;
   }
-  if(masked==AMOTION_EVENT_ACTION_CANCEL)return 0;
+  if(masked==AMOTION_EVENT_ACTION_CANCEL){
+    for(std::size_t i=0;i<n&&count<cap;++i)
+      emit(out,count,cap,InputType::TouchCancel,time,device,AMotionEvent_getPointerId(input,i),0,
+        AMotionEvent_getX(input,i),AMotionEvent_getY(input,i));
+    return count;
+  }
+  if(mouse&&masked==AMOTION_EVENT_ACTION_SCROLL){
+    emit(out,count,cap,InputType::MouseScroll,time,device,0,0,
+      AMotionEvent_getAxisValue(input,AMOTION_EVENT_AXIS_HSCROLL,0),
+      AMotionEvent_getAxisValue(input,AMOTION_EVENT_AXIS_VSCROLL,0));
+    return count;
+  }
   if(masked==AMOTION_EVENT_ACTION_DOWN||masked==AMOTION_EVENT_ACTION_POINTER_DOWN||
      masked==AMOTION_EVENT_ACTION_UP||masked==AMOTION_EVENT_ACTION_POINTER_UP){
     if(index>=n)return 0;
