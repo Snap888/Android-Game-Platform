@@ -1,0 +1,48 @@
+name: Android Game Platform CI
+
+on:
+  push:
+    branches: [ main, "feature/**" ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  host-tests:
+    name: Host C++ tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DAGP_BUILD_TESTS=ON
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Test
+        run: ctest --test-dir build --output-on-failure
+
+  android-arm64:
+    name: Android ARM64 NDK build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: android-actions/setup-android@v3
+      - name: Install NDK and CMake
+        run: sdkmanager "ndk;28.2.13676358" "cmake;3.31.6" "platforms;android-35"
+      - name: Configure ARM64
+        run: >-
+          cmake -S . -B build-android
+          -DCMAKE_TOOLCHAIN_FILE="$ANDROID_HOME/ndk/28.2.13676358/build/cmake/android.toolchain.cmake"
+          -DANDROID_ABI=arm64-v8a
+          -DANDROID_PLATFORM=android-23
+          -DAGP_BUILD_TESTS=OFF
+          -DAGP_ENABLE_VULKAN=ON
+      - name: Build shared libraries
+        run: cmake --build build-android --parallel 2
+      - name: Package native libraries
+        uses: actions/upload-artifact@v4
+        with:
+          name: agp-android-arm64
+          path: build-android/**/*.so
+          if-no-files-found: error
