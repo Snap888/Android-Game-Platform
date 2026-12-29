@@ -27,10 +27,41 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install NDK and CMake
+      - name: Install Android command-line tools, NDK and CMake
+        shell: bash
         run: |
-          yes | sdkmanager --licenses >/dev/null
-          sdkmanager "ndk;28.2.13676358" "cmake;3.31.6" "platforms;android-35"
+          set -euo pipefail
+
+          SDK_ROOT="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
+          SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+
+          # Hosted runner images do not guarantee sdkmanager is on PATH.
+          # Reuse the preinstalled command-line tools when available.
+          if [[ ! -x "${SDKMANAGER}" ]]; then
+            SDKMANAGER="$(find "${SDK_ROOT}/cmdline-tools" -type f -name sdkmanager 2>/dev/null | sort -V | tail -n 1 || true)"
+          fi
+
+          # Install Google's official command-line tools only when the runner has none.
+          if [[ -z "${SDKMANAGER}" || ! -x "${SDKMANAGER}" ]]; then
+            mkdir -p "${SDK_ROOT}/cmdline-tools"
+            curl --fail --location --retry 3 \
+              https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip \
+              --output "${RUNNER_TEMP}/android-commandline-tools.zip"
+            unzip -q "${RUNNER_TEMP}/android-commandline-tools.zip" -d "${RUNNER_TEMP}/android-commandline-tools"
+            rm -rf "${SDK_ROOT}/cmdline-tools/latest"
+            mv "${RUNNER_TEMP}/android-commandline-tools/cmdline-tools" "${SDK_ROOT}/cmdline-tools/latest"
+            SDKMANAGER="${SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          fi
+
+          test -x "${SDKMANAGER}"
+          echo "ANDROID_HOME=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "ANDROID_SDK_ROOT=${SDK_ROOT}" >> "${GITHUB_ENV}"
+          echo "${SDK_ROOT}/cmdline-tools/latest/bin" >> "${GITHUB_PATH}"
+          echo "${SDK_ROOT}/platform-tools" >> "${GITHUB_PATH}"
+
+          yes | "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --licenses >/dev/null
+          "${SDKMANAGER}" --sdk_root="${SDK_ROOT}" --install \
+            "ndk;28.2.13676358" "cmake;3.31.6" "platforms;android-35"
       - name: Configure ARM64
         run: >-
           cmake -S . -B build-android
