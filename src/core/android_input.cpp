@@ -60,8 +60,15 @@ std::size_t translate_android_input(const AInputEvent* input,InputEvent* out,std
      masked==AMOTION_EVENT_ACTION_UP||masked==AMOTION_EVENT_ACTION_POINTER_UP){
     if(index>=n)return 0;
     const bool down=masked==AMOTION_EVENT_ACTION_DOWN||masked==AMOTION_EVENT_ACTION_POINTER_DOWN;
-    emit(out,count,cap,down?InputType::TouchDown:InputType::TouchUp,time,device,
-      AMotionEvent_getPointerId(input,index),0,AMotionEvent_getX(input,index),AMotionEvent_getY(input,index));
+    if(mouse){
+      // Legacy mouse click actions are reported as DOWN/UP on some Android devices.
+      emit(out,count,cap,down?InputType::MouseButtonDown:InputType::MouseButtonUp,
+        time,device,0,AMOTION_EVENT_BUTTON_PRIMARY,
+        AMotionEvent_getX(input,index),AMotionEvent_getY(input,index));
+    }else{
+      emit(out,count,cap,down?InputType::TouchDown:InputType::TouchUp,time,device,
+        AMotionEvent_getPointerId(input,index),0,AMotionEvent_getX(input,index),AMotionEvent_getY(input,index));
+    }
     return count;
   }
   if(masked==AMOTION_EVENT_ACTION_MOVE||masked==AMOTION_EVENT_ACTION_HOVER_MOVE)
